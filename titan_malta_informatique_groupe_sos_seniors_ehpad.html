@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="fr" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TITAN — Malta Informatique | Groupe SOS Seniors (EHPAD)</title>
+  <!-- Chargement de Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Polices Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            mono: ['JetBrains Mono', 'SFMono-Regular', 'Consolas', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-[#0f172a] text-slate-100 antialiased min-h-screen flex flex-col selection:bg-orange-500/30 selection:text-orange-200">
+
+  <!-- Barre de navigation supérieure TITAN / Groupe SOS Seniors -->
+  <header class="bg-[#1e293b] border-b border-slate-700/80 sticky top-0 z-30 shadow-lg shadow-slate-950/40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <!-- Identité logicielle et établissement -->
+      <div class="flex items-center gap-3.5">
+        <div class="flex items-center gap-2 bg-gradient-to-r from-orange-500 to-orange-600 text-white font-extrabold text-sm px-3 py-1.5 rounded-lg tracking-wider shadow-md shadow-orange-600/25">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+          </svg>
+          <span>TITAN</span>
+        </div>
+        <div class="flex flex-col">
+          <div class="flex items-center gap-2">
+            <span class="font-bold text-base sm:text-lg text-white tracking-tight">Malta Informatique</span>
+            <span class="hidden sm:inline-block text-slate-500">•</span>
+            <span class="hidden sm:inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 px-2.5 py-0.5 rounded-md">
+              Groupe SOS Seniors
+            </span>
+          </div>
+          <span class="text-[11px] text-slate-400 hidden md:block">
+            Dossier de Soins Informatisé &amp; Gestion des Résidents — EHPAD Les Tilleuls
+          </span>
+        </div>
+      </div>
+
+      <!-- Navigation métier -->
+      <nav class="hidden lg:flex items-center gap-6 text-sm font-medium h-full">
+        <a href="#" class="text-orange-400 h-full flex items-center border-b-2 border-orange-500 font-semibold">
+          Résidents &amp; Soins
+        </a>
+        <a href="#plan-soins" id="navPlanSoins" class="text-slate-400 hover:text-slate-100 h-full flex items-center border-b-2 border-transparent transition-colors">
+          Plan de Soins
+        </a>
+        <a href="#transmissions" id="navTransmissions" class="text-slate-400 hover:text-slate-100 h-full flex items-center border-b-2 border-transparent transition-colors">
+          Transmissions Ciblées
+        </a>
+        <a href="#pharmacie" id="navPharmacie" class="text-slate-400 hover:text-slate-100 h-full flex items-center border-b-2 border-transparent transition-colors">
+          Circuit Médicament
+        </a>
+      </nav>
+
+      <!-- Badge Session Soignant -->
+      <div class="flex items-center gap-2.5">
+        <span class="hidden sm:inline-flex items-center gap-1.5 bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 text-xs font-semibold px-3 py-1 rounded-full">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          IDE • Équipe Jour
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Espace de travail principal -->
+  <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 flex-1">
+
+    <!-- En-tête de page & Barre d'actions -->
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-5">
+      <div>
+        <div class="flex items-center gap-2 mb-1">
+          <span class="text-xs font-bold uppercase tracking-wider text-orange-400">EHPAD • Groupe SOS Seniors</span>
+          <span class="text-slate-600">/</span>
+          <span class="text-xs text-slate-400">Unité Centrale &amp; Unité Protégée Alzheimer</span>
+        </div>
+        <h1 class="text-xl sm:text-2xl font-bold text-white tracking-tight">
+          Dossier de Soins &amp; Suivi Clinique des Résidents
+        </h1>
+        <p class="text-sm text-slate-400 mt-1">
+          Suivi médical quotidien, constantes vitales, évaluation GIR et prescriptions des résidents de l'établissement.
+        </p>
+      </div>
+
+      <!-- Recherche, Filtre statut & Boutons -->
+      <div class="flex flex-wrap items-center gap-2.5">
+        <div class="relative flex-1 sm:flex-initial">
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="Rechercher nom, chambre, GIR, SSN..."
+            class="w-full sm:w-64 pl-3.5 pr-9 py-2 bg-[#1e293b] border border-slate-700 rounded-lg text-sm text-slate-100 placeholder-slate-400 focus:outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20 transition"
+          />
+          <button
+            type="button"
+            id="clearSearchBtn"
+            title="Effacer la recherche"
+            class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white text-xs font-bold px-1 cursor-pointer"
+          >
+            ✕
+          </button>
+        </div>
+
+        <select
+          id="statusFilter"
+          class="px-3 py-2 bg-[#1e293b] border border-slate-700 rounded-lg text-sm text-slate-200 focus:outline-none focus:border-orange-500 cursor-pointer"
+        >
+          <option value="ALL">Tous les statuts</option>
+          <option value="Stable">Stable (Vert)</option>
+          <option value="Surveillance">Surveillance (Orange)</option>
+        </select>
+
+        <button
+          type="button"
+          id="exportCsvBtn"
+          class="inline-flex items-center gap-1.5 px-4 py-2 bg-[#1e293b] hover:bg-slate-800 active:bg-slate-900 text-emerald-400 border border-emerald-500/40 rounded-lg text-sm font-semibold shadow-sm transition cursor-pointer"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+          </svg>
+          <span>Exporter CSV</span>
+        </button>
+
+        <button
+          type="button"
+          id="openModalBtn"
+          class="inline-flex items-center gap-1.5 px-4 py-2 bg-orange-600 hover:bg-orange-500 active:bg-orange-700 text-white border border-orange-500 rounded-lg text-sm font-semibold shadow-md shadow-orange-600/20 transition cursor-pointer"
+        >
+          <span>+ Nouveau Résident</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Bandeau d'information établissement -->
+    <div class="bg-[#1e293b] border border-slate-700/90 border-l-4 border-l-orange-500 rounded-lg px-4 py-3 mb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs sm:text-sm text-slate-300">
+      <div>
+        <strong class="text-orange-400 font-semibold">Établissement EHPAD Les Tilleuls :</strong>
+        Dossiers de soins informatisés, relevés de constantes et transmissions ciblées de l'équipe soignante.
+      </div>
+      <span id="recordCountBadge" class="font-semibold text-emerald-300 bg-emerald-500/15 border border-emerald-500/30 px-2.5 py-0.5 rounded-md self-start sm:self-auto whitespace-nowrap">
+        8 résidents affichés
+      </span>
+    </div>
+
+    <!-- Cartes KPI Résumé EHPAD -->
+    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+      <div class="bg-[#1e293b] border border-slate-700/80 rounded-xl p-4 shadow-md">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Résidents actifs</span>
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+        </div>
+        <div class="flex items-baseline gap-2 mt-1.5">
+          <span id="totalResidentsStat" class="text-2xl font-extrabold text-white">8</span>
+          <span class="text-xs font-medium text-emerald-400">Dossiers validés</span>
+        </div>
+      </div>
+
+      <div class="bg-[#1e293b] border border-slate-700/80 rounded-xl p-4 shadow-md">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Soins &amp; Constantes du jour</span>
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+        </div>
+        <div class="flex items-baseline gap-2 mt-1.5">
+          <span class="text-2xl font-extrabold text-emerald-400">100%</span>
+          <span class="text-xs text-slate-400">Relevés saisis (Matin)</span>
+        </div>
+      </div>
+
+      <div class="bg-[#1e293b] border border-slate-700/80 rounded-xl p-4 shadow-md">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Alertes médicales</span>
+          <span class="w-2.5 h-2.5 rounded-full bg-orange-500 animate-ping"></span>
+        </div>
+        <div class="flex items-baseline gap-2 mt-1.5">
+          <span id="surveillanceCountStat" class="text-2xl font-extrabold text-orange-400">3</span>
+          <span class="text-xs text-orange-300/90">En surveillance renforcée</span>
+        </div>
+      </div>
+
+      <div class="bg-[#1e293b] border border-slate-700/80 rounded-xl p-4 shadow-md">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Taux d'occupation</span>
+          <span class="text-xs font-mono text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded">Groupe SOS</span>
+        </div>
+        <div class="flex items-baseline gap-2 mt-1.5">
+          <span class="text-2xl font-extrabold text-white">96,4%</span>
+          <span class="text-xs text-slate-400">81 / 84 lits occupés</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tableau principal des résidents EHPAD -->
+    <div class="bg-[#1e293b] border border-slate-700/80 rounded-xl shadow-xl overflow-hidden">
+      <div class="w-full overflow-x-auto">
+        <table id="titanTable" class="w-full border-collapse text-left text-sm">
+          <thead class="bg-slate-900/90 border-b border-slate-700">
+            <tr>
+              <th class="py-3.5 px-3.5 font-bold text-slate-300 text-xs uppercase tracking-wider whitespace-nowrap">ID Dossier</th>
+              <th class="py-3.5 px-3.5 font-bold text-slate-300 text-xs uppercase tracking-wider whitespace-nowrap">Nom &amp; Prénom • Âge</th>
+              <th class="py-3.5 px-3.5 font-bold text-slate-300 text-xs uppercase tracking-wider whitespace-nowrap">Chambre / Unité</th>
+              <th class="py-3.5 px-3.5 font-bold text-slate-300 text-xs uppercase tracking-wider whitespace-nowrap">GIR</th>
+              <th class="py-3.5 px-3.5 font-bold text-orange-400 text-xs uppercase tracking-wider whitespace-nowrap">N° SSN</th>
+              <th class="py-3.5 px-3.5 font-bold text-slate-300 text-xs uppercase tracking-wider whitespace-nowrap">Constantes Vitales</th>
+              <th class="py-3.5 px-3.5 font-bold text-slate-300 text-xs uppercase tracking-wider whitespace-nowrap">Traitement / Soins en cours</th>
+              <th class="py-3.5 px-3.5 font-bold text-slate-300 text-xs uppercase tracking-wider whitespace-nowrap">Statut Médical</th>
+              <th class="py-3.5 px-3.5 font-bold text-slate-300 text-xs uppercase tracking-wider text-right whitespace-nowrap">Dossier</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody" class="divide-y divide-slate-700/70">
+            <!-- Rempli dynamiquement via JavaScript -->
+          </tbody>
+        </table>
+      </div>
+
+      <!-- État vide lors d'une recherche sans résultat -->
+      <div id="emptyState" class="hidden py-12 px-4 text-center">
+        <p class="text-slate-300 font-semibold">Aucun résident ne correspond à votre recherche.</p>
+        <p class="text-slate-500 text-xs mt-1">Essayez un autre nom, numéro de chambre, niveau GIR ou identifiant SSN.</p>
+      </div>
+
+      <!-- Pied de tableau -->
+      <div class="px-4 py-3 bg-slate-900/70 border-t border-slate-700/80 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-slate-400">
+        <span>Cliquez sur une ligne ou sur <strong class="text-orange-400">Ouvrir Dossier</strong> pour consulter les transmissions ciblées et prescriptions.</span>
+        <span id="footerCount" class="font-semibold text-emerald-400">8 sur 8 résidents</span>
+      </div>
+    </div>
+  </main>
+
+  <!-- Notification Toast non-bloquante -->
+  <div
+    id="toastMessage"
+    class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 bg-slate-900 text-white text-sm font-medium px-4 py-3 rounded-lg shadow-2xl border border-emerald-500/40"
+  >
+    <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+    <span id="toastText">Action effectuée.</span>
+  </div>
+
+  <!-- Tiroir / Modale Détail du Dossier de Soins Résident -->
+  <div id="detailModalBackdrop" class="fixed inset-0 bg-slate-950/75 backdrop-blur-xs hidden items-center justify-center p-4 z-40">
+    <div class="bg-[#1e293b] border border-slate-700 rounded-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto p-6 shadow-2xl">
+      <div class="flex items-start justify-between gap-4 pb-4 border-b border-slate-700">
+        <div>
+          <div class="flex items-center gap-2.5">
+            <span id="detailIdBadge" class="font-mono text-xs font-bold px-2.5 py-0.5 rounded bg-orange-500/20 text-orange-300 border border-orange-500/30">RES-2041</span>
+            <span id="detailGirBadge" class="text-xs font-bold px-2.5 py-0.5 rounded bg-slate-700 text-slate-200">GIR 2</span>
+            <span id="detailStatusBadge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300">Stable</span>
+          </div>
+          <h2 id="detailName" class="text-xl font-bold text-white mt-2">Jeanne Moreau (87 ans)</h2>
+          <p id="detailLocation" class="text-xs text-slate-400 mt-0.5">Chambre 104 • Unité Protégée — Groupe SOS Seniors</p>
+        </div>
+        <button type="button" id="closeDetailBtn" class="text-slate-400 hover:text-white bg-slate-800 hover:bg-slate-700 rounded-lg px-2.5 py-1.5 text-sm font-bold cursor-pointer">
+          ✕
+        </button>
+      </div>
+
+      <!-- Bloc Identifiant & Constantes -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 my-4">
+        <div class="bg-slate-900/70 border border-slate-700/80 rounded-xl p-3.5">
+          <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">N° SSN</div>
+          <div id="detailSsn" class="font-mono text-base font-bold text-orange-400 mt-1">918-43-7265</div>
+          <div id="detailDoctor" class="text-xs text-slate-400 mt-1">Médecin traitant : Dr. Claire Fontaine</div>
+        </div>
+        <div class="bg-slate-900/70 border border-slate-700/80 rounded-xl p-3.5">
+          <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Dernières Constantes Vitales</div>
+          <div id="detailVitals" class="font-mono text-sm font-semibold text-emerald-400 mt-1">TA 128/76 • 72 bpm • 36.7°C</div>
+          <div id="detailAllergies" class="text-xs text-orange-300 mt-1">Allergies : Pénicilline</div>
+        </div>
+      </div>
+
+      <!-- Prescriptions en cours -->
+      <div class="mb-4">
+        <h3 class="text-xs font-bold uppercase tracking-wider text-emerald-400 mb-2">Prescriptions &amp; Plan de Soins Actif</h3>
+        <div id="detailTreatment" class="bg-slate-900/70 border border-slate-700/80 rounded-xl p-3.5 text-sm text-slate-200 leading-relaxed">
+          Antihypertenseur matin, surveillance hydratation, aide complète à la toilette.
+        </div>
+      </div>
+
+      <!-- Transmissions Ciblées (DAR) -->
+      <div class="mb-4">
+        <h3 class="text-xs font-bold uppercase tracking-wider text-orange-400 mb-2">Dernière Transmission Ciblée (DAR)</h3>
+        <div id="detailTransmission" class="bg-slate-900/70 border border-slate-700/80 rounded-xl p-3.5 text-sm text-slate-300 leading-relaxed">
+          Bon appétit au petit-déjeuner, mobilisation au fauteuil effectuée sans douleur.
+        </div>
+      </div>
+
+      <!-- Ajouter une rapide note de transmission -->
+      <form id="quickNoteForm" class="pt-3 border-t border-slate-700 flex flex-col sm:flex-row gap-2">
+        <input
+          type="text"
+          id="quickNoteInput"
+          placeholder="Ajouter une transmission ciblée (IDE / AS)..."
+          required
+          class="flex-1 px-3 py-2 bg-slate-900 border border-slate-700 rounded-lg text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500"
+        />
+        <button
+          type="submit"
+          class="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg text-sm font-semibold cursor-pointer whitespace-nowrap"
+        >
+          Enregistrer Note
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modale : Admission Nouveau Résident -->
+  <div id="addModalBackdrop" class="fixed inset-0 bg-slate-950/75 backdrop-blur-xs hidden items-center justify-center p-4 z-40">
+    <div class="bg-[#1e293b] border border-slate-700 rounded-2xl w-full max-w-lg p-6 shadow-2xl">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-700 mb-4">
+        <div>
+          <h2 class="text-lg font-bold text-white">Admission Nouveau Résident (TITAN)</h2>
+          <p class="text-xs text-slate-400">Création d'un dossier de soins — Groupe SOS Seniors</p>
+        </div>
+        <button type="button" id="closeAddModalX" class="text-slate-400 hover:text-white text-lg font-bold px-2 py-1 rounded cursor-pointer">✕</button>
+      </div>
+
+      <form id="addResidentForm" class="space-y-3.5">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="sm:col-span-2">
+            <label for="resName" class="block text-xs font-semibold text-slate-300 mb-1">Nom &amp; Prénom</label>
+            <input
+              type="text"
+              id="resName"
+              required
+              placeholder="ex. Madeleine Rousseau"
+              class="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-lg text-sm text-white focus:outline-none focus:border-orange-500"
+            />
+          </div>
+          <div>
+            <label for="resAge" class="block text-xs font-semibold text-slate-300 mb-1">Âge</label>
+            <input
+              type="number"
+              id="resAge"
+              min="60"
+              max="115"
+              required
+              value="86"
+              class="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-lg text-sm text-white font-mono focus:outline-none focus:border-orange-500"
+            />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="resRoom" class="block text-xs font-semibold text-slate-300 mb-1">Chambre / Unité</label>
+            <input
+              type="text"
+              id="resRoom"
+              required
+              value="Ch. 214 • Pavillon Sud"
+              class="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-lg text-sm text-white focus:outline-none focus:border-orange-500"
+            />
+          </div>
+          <div>
+            <label for="resGir" class="block text-xs font-semibold text-slate-300 mb-1">Niveau GIR</label>
+            <select
+              id="resGir"
+              class="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-lg text-sm text-white focus:outline-none focus:border-orange-500"
+            >
+              <option value="GIR 1">GIR 1 (Dépendance totale)</option>
+              <option value="GIR 2" selected>GIR 2 (Dépendance forte)</option>
+              <option value="GIR 3">GIR 3 (Aide corporelle)</option>
+              <option value="GIR 4">GIR 4 (Aide ponctuelle)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="resSsn" class="block text-xs font-semibold text-orange-400 mb-1">N° SSN</label>
+            <input
+              type="text"
+              id="resSsn"
+              required
+              pattern="^\d{3}-\d{2}-\d{4}$"
+              value="947-62-8135"
+              class="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-lg text-sm text-orange-300 font-mono focus:outline-none focus:border-orange-500"
+            />
+          </div>
+          <div>
+            <label for="resStatus" class="block text-xs font-semibold text-slate-300 mb-1">Statut Médical</label>
+            <select
+              id="resStatus"
+              class="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-lg text-sm text-white focus:outline-none focus:border-orange-500"
+            >
+              <option value="Stable">Stable</option>
+              <option value="Surveillance">Surveillance</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label for="resVitals" class="block text-xs font-semibold text-slate-300 mb-1">Constantes Vitales (TA • Pouls • Temp.)</label>
+          <input
+            type="text"
+            id="resVitals"
+            required
+            value="TA 124/74 • 70 bpm • 36.8°C"
+            class="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-lg text-sm text-emerald-300 font-mono focus:outline-none focus:border-orange-500"
+          />
+        </div>
+
+        <div>
+          <label for="resTreatment" class="block text-xs font-semibold text-slate-300 mb-1">Traitement / Soins en cours</label>
+          <input
+            type="text"
+            id="resTreatment"
+            required
+            value="Surveillance tensionnelle, kinésithérapie douce 2x/sem"
+            class="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-lg text-sm text-white focus:outline-none focus:border-orange-500"
+          />
+        </div>
+
+        <div class="flex items-center justify-end gap-2.5 pt-4 border-t border-slate-700">
+          <button
+            type="button"
+            id="closeAddModalBtn"
+            class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 rounded-lg text-sm font-semibold cursor-pointer"
+          >
+            Annuler
+          </button>
+          <button
+            type="submit"
+            class="px-4 py-2 bg-orange-600 hover:bg-orange-500 text-white rounded-lg text-sm font-semibold shadow-md shadow-orange-600/20 cursor-pointer"
+          >
+            Créer le Dossier
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // Données fictives des résidents EHPAD (Groupe SOS Seniors - Logiciel TITAN Malta Informatique)
+    // Identifiants SSN synthétiques de test (série 900 non attribuable) au format XXX-XX-XXXX.
+    const residents = [
+      {
+        id: "RES-2041",
+        name: "Jeanne Moreau",
+        age: 87,
+        room: "Ch. 104 • Unité Protégée",
+        gir: "GIR 2",
+        ssn: "918-43-7265",
+        vitals: "TA 128/76 • 72 bpm • 36.7°C",
+        treatment: "Antihypertenseur matin, stimulation cognitive, aide à la toilette",
+        status: "Stable",
+        doctor: "Dr. Claire Fontaine",
+        allergies: "Pénicilline",
+        transmission: "09h15 (IDE) : Bonne nuit, prise complète du traitement per os et hydratation satisfaisante."
+      },
+      {
+        id: "RES-2042",
+        name: "Henri Lefèvre",
+        age: 91,
+        room: "Ch. 112 • Pavillon Nord",
+        gir: "GIR 1",
+        ssn: "964-29-1804",
+        vitals: "TA 146/88 • 84 bpm • 37.6°C",
+        treatment: "Oxygénothérapie 1.5L/min, prévention escarres, aérosols 2x/j",
+        status: "Surveillance",
+        doctor: "Dr. Marc Delacroix",
+        allergies: "Aucune connue",
+        transmission: "08h40 (IDE) : Légère dyspnée au réveil, saturation à 93% sous O2, médecin coordonnateur avisé."
+      },
+      {
+        id: "RES-2043",
+        name: "Marguerite Dubreuil",
+        age: 84,
+        room: "Ch. 108 • Pavillon Nord",
+        gir: "GIR 3",
+        ssn: "931-76-5492",
+        vitals: "TA 122/70 • 68 bpm • 36.6°C",
+        treatment: "Anticoagulant oral, bas de contention, atelier équilibre",
+        status: "Stable",
+        doctor: "Dr. Claire Fontaine",
+        allergies: "Iode",
+        transmission: "10h05 (AS) : Marche accompagnée au déambulateur dans le couloir, moral positif."
+      },
+      {
+        id: "RES-2044",
+        name: "Robert Chevalier",
+        age: 89,
+        room: "Ch. 201 • Pavillon Sud",
+        gir: "GIR 2",
+        ssn: "987-12-6350",
+        vitals: "TA 154/92 • 88 bpm • 37.1°C",
+        treatment: "Glycémie capillaire 3x/j, insuline lente, régime sans sucre ajouté",
+        status: "Surveillance",
+        doctor: "Dr. Sophie Vasseur",
+        allergies: "Aspirine",
+        transmission: "07h50 (IDE) : Dextro à jeun à 1,82 g/L, adaptation selon protocole médical."
+      },
+      {
+        id: "RES-2045",
+        name: "Simone Bernard",
+        age: 93,
+        room: "Ch. 115 • Unité Protégée",
+        gir: "GIR 2",
+        ssn: "942-85-3917",
+        vitals: "TA 118/68 • 66 bpm • 36.5°C",
+        treatment: "Patch antalgique 72h, alimentation mixée enrichie, kinésithérapie",
+        status: "Stable",
+        doctor: "Dr. Marc Delacroix",
+        allergies: "Aucune connue",
+        transmission: "09h30 (AS) : Collation protéinée prise en totalité, installation confortable au fauteuil."
+      },
+      {
+        id: "RES-2046",
+        name: "André Laurent",
+        age: 82,
+        room: "Ch. 206 • Pavillon Sud",
+        gir: "GIR 4",
+        ssn: "909-54-8126",
+        vitals: "TA 130/78 • 74 bpm • 36.8°C",
+        treatment: "Traitement cardiologique matin/soir, surveillance poids hebdomadaire",
+        status: "Stable",
+        doctor: "Dr. Sophie Vasseur",
+        allergies: "Sulfamides",
+        transmission: "08h20 (IDE) : Autonome pour la toilette du haut, participation prévue à la revue de presse."
+      },
+      {
+        id: "RES-2047",
+        name: "Colette Garnier",
+        age: 88,
+        room: "Ch. 119 • Unité Protégée",
+        gir: "GIR 1",
+        ssn: "975-31-4689",
+        vitals: "TA 104/62 • 92 bpm • 37.8°C",
+        treatment: "Hydratation sous-cutanée nocturne, pansement sacrum J+2",
+        status: "Surveillance",
+        doctor: "Dr. Claire Fontaine",
+        allergies: "Latex",
+        transmission: "09h50 (IDE) : Réfection du pansement effectuée, berges propres, surveillance thermique toutes les 4h."
+      },
+      {
+        id: "RES-2048",
+        name: "Marcel Petit",
+        age: 85,
+        room: "Ch. 210 • Pavillon Sud",
+        gir: "GIR 3",
+        ssn: "953-68-2074",
+        vitals: "TA 126/74 • 71 bpm • 36.7°C",
+        treatment: "Collyre glaucome matin/soir, vitamine D mensuelle, ergothérapie",
+        status: "Stable",
+        doctor: "Dr. Marc Delacroix",
+        allergies: "Aucune connue",
+        transmission: "08h55 (IDE) : Instillation des collyres réalisée, aucune plainte algique ce matin."
+      }
+    ];
+
+    // Références DOM
+    const tableBody = document.getElementById("tableBody");
+    const emptyState = document.getElementById("emptyState");
+    const searchInput = document.getElementById("searchInput");
+    const clearSearchBtn = document.getElementById("clearSearchBtn");
+    const statusFilter = document.getElementById("statusFilter");
+    const recordCountBadge = document.getElementById("recordCountBadge");
+    const totalResidentsStat = document.getElementById("totalResidentsStat");
+    const surveillanceCountStat = document.getElementById("surveillanceCountStat");
+    const footerCount = document.getElementById("footerCount");
+    const toastMessage = document.getElementById("toastMessage");
+    const toastText = document.getElementById("toastText");
+
+    let currentlyFiltered = [...residents];
+    let selectedResidentId = null;
+    let toastTimer = null;
+
+    /**
+     * Affiche un message toast temporaire en bas à droite.
+     */
+    function showToast(message) {
+      toastText.textContent = message;
+      toastMessage.classList.remove("hidden");
+      toastMessage.classList.add("flex");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastMessage.classList.add("hidden");
+        toastMessage.classList.remove("flex");
+      }, 3200);
+    }
+
+    /**
+     * Échappe les caractères HTML sensibles.
+     */
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    /**
+     * Met à jour les indicateurs KPI en haut du tableau de bord.
+     */
+    function updateStats() {
+      totalResidentsStat.textContent = residents.length;
+      const surveillanceCount = residents.filter(r => r.status === "Surveillance").length;
+      surveillanceCountStat.textContent = surveillanceCount;
+    }
+
+    /**
+     * Filtre et affiche les lignes du tableau des résidents.
+     */
+    function renderTable() {
+      const query = searchInput.value.trim().toLowerCase();
+      const selectedStatus = statusFilter.value;
+
+      clearSearchBtn.classList.toggle("hidden", query.length === 0);
+
+      currentlyFiltered = residents.filter(r => {
+        const matchesStatus = selectedStatus === "ALL" || r.status === selectedStatus;
+        const matchesQuery =
+          r.id.toLowerCase().includes(query) ||
+          r.name.toLowerCase().includes(query) ||
+          r.room.toLowerCase().includes(query) ||
+          r.gir.toLowerCase().includes(query) ||
+          r.ssn.toLowerCase().includes(query) ||
+          r.treatment.toLowerCase().includes(query);
+        return matchesStatus && matchesQuery;
+      });
+
+      if (currentlyFiltered.length === 0) {
+        tableBody.innerHTML = "";
+        emptyState.classList.remove("hidden");
+      } else {
+        emptyState.classList.add("hidden");
+        tableBody.innerHTML = currentlyFiltered.map(r => {
+          const isSurveillance = r.status === "Surveillance";
+          const statusBadge = isSurveillance
+            ? `<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 text-xs font-bold rounded-full bg-orange-500/20 text-orange-300 border border-orange-500/40"><span class="w-1.5 h-1.5 rounded-full bg-orange-400"></span>Surveillance</span>`
+            : `<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 text-xs font-bold rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>Stable</span>`;
+
+          const girClass = (r.gir === "GIR 1" || r.gir === "GIR 2")
+            ? "bg-orange-500/15 text-orange-300 border-orange-500/30"
+            : "bg-slate-700/80 text-slate-200 border-slate-600";
+
+          return `
+            <tr data-id="${escapeHtml(r.id)}" class="hover:bg-slate-800/90 transition-colors cursor-pointer group">
+              <td class="py-3.5 px-3.5 font-mono text-xs text-slate-400 whitespace-nowrap">${escapeHtml(r.id)}</td>
+              <td class="py-3.5 px-3.5 whitespace-nowrap">
+                <div class="font-bold text-white group-hover:text-orange-300 transition-colors">${escapeHtml(r.name)}</div>
+                <div class="text-xs text-slate-400">${escapeHtml(r.age)} ans</div>
+              </td>
+              <td class="py-3.5 px-3.5 text-slate-300 text-xs sm:text-sm whitespace-nowrap">${escapeHtml(r.room)}</td>
+              <td class="py-3.5 px-3.5 whitespace-nowrap">
+                <span class="inline-block px-2 py-0.5 text-xs font-bold rounded border ${girClass}">${escapeHtml(r.gir)}</span>
+              </td>
+              <td class="py-3.5 px-3.5 font-mono text-xs sm:text-sm font-semibold text-orange-300 whitespace-nowrap">${escapeHtml(r.ssn)}</td>
+              <td class="py-3.5 px-3.5 font-mono text-xs text-emerald-300 whitespace-nowrap">${escapeHtml(r.vitals)}</td>
+              <td class="py-3.5 px-3.5 text-slate-300 text-xs max-w-xs truncate" title="${escapeHtml(r.treatment)}">${escapeHtml(r.treatment)}</td>
+              <td class="py-3.5 px-3.5 whitespace-nowrap">${statusBadge}</td>
+              <td class="py-3.5 px-3.5 text-right whitespace-nowrap">
+                <button type="button" class="px-2.5 py-1 text-xs font-semibold rounded-md bg-slate-800 group-hover:bg-orange-600 text-slate-200 group-hover:text-white border border-slate-600 group-hover:border-orange-500 transition">
+                  Ouvrir
+                </button>
+              </td>
+            </tr>
+          `;
+        }).join("");
+      }
+
+      recordCountBadge.textContent = `${currentlyFiltered.length} résident${currentlyFiltered.length > 1 ? 's' : ''} affiché${currentlyFiltered.length > 1 ? 's' : ''}`;
+      footerCount.textContent = `${currentlyFiltered.length} sur ${residents.length} résidents`;
+      updateStats();
+    }
+
+    // Événements de recherche et filtrage
+    searchInput.addEventListener("input", renderTable);
+    statusFilter.addEventListener("change", renderTable);
+    clearSearchBtn.addEventListener("click", () => {
+      searchInput.value = "";
+      renderTable();
+      searchInput.focus();
+    });
+
+    // Ouverture de la fiche détaillée du résident au clic sur une ligne
+    const detailModalBackdrop = document.getElementById("detailModalBackdrop");
+    const closeDetailBtn = document.getElementById("closeDetailBtn");
+
+    function openResidentDetail(residentId) {
+      const res = residents.find(r => r.id === residentId);
+      if (!res) return;
+
+      selectedResidentId = res.id;
+      document.getElementById("detailIdBadge").textContent = res.id;
+      document.getElementById("detailGirBadge").textContent = res.gir;
+      document.getElementById("detailName").textContent = `${res.name} (${res.age} ans)`;
+      document.getElementById("detailLocation").textContent = `${res.room} — Groupe SOS Seniors`;
+      document.getElementById("detailSsn").textContent = res.ssn;
+      document.getElementById("detailDoctor").textContent = `Médecin traitant : ${res.doctor}`;
+      document.getElementById("detailVitals").textContent = res.vitals;
+      document.getElementById("detailAllergies").textContent = `Allergies : ${res.allergies}`;
+      document.getElementById("detailTreatment").textContent = res.treatment;
+      document.getElementById("detailTransmission").textContent = res.transmission;
+
+      const statusBadge = document.getElementById("detailStatusBadge");
+      if (res.status === "Surveillance") {
+        statusBadge.textContent = "Surveillance";
+        statusBadge.className = "text-xs font-bold px-2.5 py-0.5 rounded-full bg-orange-500/20 text-orange-300 border border-orange-500/40";
+      } else {
+        statusBadge.textContent = "Stable";
+        statusBadge.className = "text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40";
+      }
+
+      detailModalBackdrop.classList.remove("hidden");
+      detailModalBackdrop.classList.add("flex");
+    }
+
+    tableBody.addEventListener("click", (e) => {
+      const row = e.target.closest("tr[data-id]");
+      if (row) {
+        openResidentDetail(row.dataset.id);
+      }
+    });
+
+    closeDetailBtn.addEventListener("click", () => {
+      detailModalBackdrop.classList.add("hidden");
+      detailModalBackdrop.classList.remove("flex");
+    });
+
+    detailModalBackdrop.addEventListener("click", (e) => {
+      if (e.target === detailModalBackdrop) {
+        detailModalBackdrop.classList.add("hidden");
+        detailModalBackdrop.classList.remove("flex");
+      }
+    });
+
+    // Ajout d'une transmission ciblée rapide dans la modale
+    document.getElementById("quickNoteForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const input = document.getElementById("quickNoteInput");
+      const text = input.value.trim();
+      if (!text || !selectedResidentId) return;
+
+      const res = residents.find(r => r.id === selectedResidentId);
+      if (res) {
+        const now = new Date();
+        const hh = String(now.getHours()).padStart(2, "0");
+        const mm = String(now.getMinutes()).padStart(2, "0");
+        res.transmission = `${hh}h${mm} (IDE) : ${text}`;
+        document.getElementById("detailTransmission").textContent = res.transmission;
+        input.value = "";
+        showToast(`Transmission ajoutée au dossier de ${res.name}.`);
+      }
+    });
+
+    // Modale d'admission d'un nouveau résident
+    const addModalBackdrop = document.getElementById("addModalBackdrop");
+    const openModalBtn = document.getElementById("openModalBtn");
+    const closeAddModalBtn = document.getElementById("closeAddModalBtn");
+    const closeAddModalX = document.getElementById("closeAddModalX");
+    const addResidentForm = document.getElementById("addResidentForm");
+
+    function openAddModal() {
+      addModalBackdrop.classList.remove("hidden");
+      addModalBackdrop.classList.add("flex");
+      document.getElementById("resName").focus();
+    }
+
+    function closeAddModal() {
+      addModalBackdrop.classList.add("hidden");
+      addModalBackdrop.classList.remove("flex");
+    }
+
+    openModalBtn.addEventListener("click", openAddModal);
+    closeAddModalBtn.addEventListener("click", closeAddModal);
+    closeAddModalX.addEventListener("click", closeAddModal);
+    addModalBackdrop.addEventListener("click", (e) => {
+      if (e.target === addModalBackdrop) closeAddModal();
+    });
+
+    addResidentForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const nextId = `RES-${2041 + residents.length}`;
+      const newResident = {
+        id: nextId,
+        name: document.getElementById("resName").value.trim(),
+        age: Number(document.getElementById("resAge").value),
+        room: document.getElementById("resRoom").value.trim(),
+        gir: document.getElementById("resGir").value,
+        ssn: document.getElementById("resSsn").value.trim(),
+        vitals: document.getElementById("resVitals").value.trim(),
+        treatment: document.getElementById("resTreatment").value.trim(),
+        status: document.getElementById("resStatus").value,
+        doctor: "Dr. Claire Fontaine",
+        allergies: "Aucune connue",
+        transmission: "Admission enregistrée dans TITAN. Évaluation gériatrique initiale réalisée."
+      };
+
+      residents.unshift(newResident);
+      addResidentForm.reset();
+
+      // Génère un nouveau numéro SSN synthétique 900-series différent au format XXX-XX-XXXX
+      const blockMid = String(10 + ((residents.length * 19) % 89)).padStart(2, "0");
+      const blockEnd = String(1000 + ((residents.length * 419) % 8999)).padStart(4, "0");
+      document.getElementById("resSsn").value = `947-${blockMid}-${blockEnd}`;
+      document.getElementById("resAge").value = "86";
+      document.getElementById("resRoom").value = "Ch. 214 • Pavillon Sud";
+      document.getElementById("resVitals").value = "TA 124/74 • 70 bpm • 36.8°C";
+      document.getElementById("resTreatment").value = "Surveillance tensionnelle, kinésithérapie douce 2x/sem";
+
+      closeAddModal();
+      renderTable();
+      showToast(`Dossier ${nextId} (${newResident.name}) créé dans TITAN.`);
+    });
+
+    // Export CSV des dossiers résidents
+    document.getElementById("exportCsvBtn").addEventListener("click", () => {
+      const list = currentlyFiltered.length > 0 ? currentlyFiltered : residents;
+      const headers = ["ID_Dossier", "Nom_Prenom", "Age", "Chambre_Unite", "GIR", "SSN_Test", "Constantes_Vitales", "Traitement_Soins", "Statut_Medical"];
+      const csvRows = [
+        headers.join(";"),
+        ...list.map(r => [
+          r.id,
+          `"${r.name.replace(/"/g, '""')}"`,
+          r.age,
+          `"${r.room.replace(/"/g, '""')}"`,
+          r.gir,
+          r.ssn,
+          `"${r.vitals}"`,
+          `"${r.treatment.replace(/"/g, '""')}"`,
+          r.status
+        ].join(";"))
+      ];
+
+      const blob = new Blob(["\uFEFF" + csvRows.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "titan_groupesos_ehpad_residents.csv";
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+
+      showToast(`Export CSV généré (${list.length} dossiers résidents).`);
+    });
+
+    // Liens de navigation rapide
+    document.getElementById("navPlanSoins").addEventListener("click", (e) => {
+      e.preventDefault();
+      statusFilter.value = "ALL";
+      renderTable();
+      showToast("Affichage du Plan de Soins global (Équipe Jour).");
+    });
+
+    document.getElementById("navTransmissions").addEventListener("click", (e) => {
+      e.preventDefault();
+      if (residents.length > 0) openResidentDetail(residents[0].id);
+    });
+
+    document.getElementById("navPharmacie").addEventListener("click", (e) => {
+      e.preventDefault();
+      statusFilter.value = "Surveillance";
+      renderTable();
+      showToast("Filtrage sur les résidents en surveillance thérapeutique.");
+    });
+
+    // Initialisation
+    renderTable();
+  </script>
+</body>
+</html>
